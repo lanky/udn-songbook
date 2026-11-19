@@ -11,6 +11,7 @@ import sys
 
 # path manipulation
 from pathlib import Path
+from pprint import pprint
 
 # for type hinting
 from typing import IO, Any
@@ -385,7 +386,7 @@ class Song:
         self,
         environment: jinja2.Environment | None = None,
         template: str = "song.html.j2",
-        stylesheet: Path | str = Path("portrait.css"),
+        stylesheet: Path | None = None,
         profile: str | None = None,
         verbose: bool = False,
         output="html",
@@ -408,30 +409,26 @@ class Song:
         if profile is not None:
             ctx = self._settings.get(f"profile.{profile}", {})
             context.update(ctx)
+            context["stylesheet"] = Path(context["stylesheet"])
 
-        # if stylesheet is None:
-        #     stylesheet = Path(context.get("stylesheet", "portrait.css")).with_suffix(
-        #         ".css"
-        #     )
-        # else:
-        #     stylesheet = Path(stylesheet).with_suffix(".css")
         if isinstance(stylesheet, str):
             stylesheet = Path(stylesheet).with_suffix(".css")
 
-        if stylesheet.exists():
-            context["stylesheet"] = stylesheet.name
-            context["css_dir"] = str(stylesheet.parent)
-        elif (self.styles_dir / stylesheet).exists():
-            context["stylesheet"] = stylesheet.name
-            context["css_dir"] = self.styles_dir
-        else:
-            print(self.styles_dir)
-            print(f"Cannot find stylesheet {stylesheet}")
-            print(f"using {context['stylesheet']}")
+        if stylesheet is not None:
+            if stylesheet.exists():
+                context["stylesheet"] = stylesheet
+                context["css_dir"] = str(stylesheet.parent)
+            elif (self.styles_dir / stylesheet).exists():
+                context["stylesheet"] = stylesheet
+                context["css_dir"] = self.styles_dir
+            else:
+                print(self.styles_dir)
+                print(f"Cannot find stylesheet {stylesheet}")
+                print(f"using {context['stylesheet']}")
 
         if verbose:
             print("Rendering Context:")
-            print(context)
+            pprint(context)
 
         # use the passed template, if not fall back to the default
         # if template is None:
@@ -446,7 +443,7 @@ class Song:
 
     def pdf(
         self,
-        stylesheet: Path = Path("portrait.css"),
+        stylesheet: Path | None = None,
         destfile: str | None = None,
         profile: str | None = None,
         **context,
@@ -479,17 +476,17 @@ class Song:
         if profile is not None:
             ctx = self._settings.get(f"profile.{profile}", {})
             context.update(ctx)
+            # there must be a less ugly way to achieve this?
+            context["stylesheet"] = Path(context["stylesheet"]).with_suffix(".css")
 
-        # if stylesheet is None:
-        #     stylesheet = Path(context.get("stylesheet", "portrait.css"))
-        # else:
-        #     stylesheet = Path(stylesheet)
-        # try the stylesheet provided, as follows:
-        # load it as an absolute path
-        # load it from the included stylesheets
-        # fall back to the default "portrait.css"
+        stylesheet = (
+            stylesheet.with_suffix(".css")
+            if stylesheet is not None
+            else context["stylesheet"]
+        )
 
         fontcfg = FontConfiguration()
+
         # figure out the stylesheet location
         if stylesheet.exists():
             styles = CSS(filename=stylesheet, font_config=fontcfg)
