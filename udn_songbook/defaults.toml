@@ -11,6 +11,8 @@ singer_notes = true
 credits = true
 # show capo position to play in original key
 capo = false
+# show bar separators
+bar_markers = true
 # which  stylesheet applies
 stylesheet = "portrait"
 
@@ -21,6 +23,7 @@ chords = true
 singer_notes = false
 credits = false
 capo = false
+bar_markers = true
 stylesheet = "portrait"
 
 [profile.karauke_ls]
@@ -30,6 +33,7 @@ chords = true
 singer_notes = false
 credits = false
 capo = false
+bar_markers = true
 stylesheet = "landscape"
 
 [profile.singer]
@@ -39,6 +43,7 @@ chords = false
 singer_notes = true
 credits = false
 capo = false
+bar_markers = false
 stylesheet = "portrait"
 
 [profile.singer_ls]
@@ -48,6 +53,7 @@ chords = false
 singer_notes = true
 credits = false
 capo = false
+bar_markers = false
 stylesheet = "landscape"
 
 [profile.weds]
@@ -57,6 +63,7 @@ chords = true
 singer_notes = true
 credits = true
 capo = true
+bar_markers = true
 stylesheet = "portrait"
 
 [logging]
