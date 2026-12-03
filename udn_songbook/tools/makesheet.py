@@ -7,6 +7,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from loguru import logger
+
 from udn_songbook import Song
 
 # so we know which profiles are defined
@@ -150,6 +152,9 @@ Currently discovered config files:
     if opts.destdir:
         opts.output = opts.destdir / opts.output.name
 
+    if opts.verbose:
+        logger.level("INFO")
+
     return opts
 
 
@@ -161,28 +166,29 @@ def main():
 
     song = Song(opts.filename, family_friendly=opts.family_friendly)
 
-    profile = settings.get(f"profiles.{opts.profile}", {})
+    profile = settings.get(f"profile.{opts.profile}", {})
 
     if not opts.style:
         opts.style = Path(profile.get("stylesheet", "portrait.css"))
+        logger.info(f"using stylesheet {opts.style}")
 
     # figure out stylesheets
     if opts.style and not any([
         opts.style.with_suffix(".css").exists(),
         (song.styles_dir / opts.style.with_suffix(".css")).exists(),
     ]):
-        print(f"Cannot locate stylesheet {opts.style}")
+        logger.critical(f"Cannot locate stylesheet {opts.style}")
         sys.exit(2)
 
     # we provided a stylesheet, does it exist?
 
     if opts.transpose:
         if opts.verbose:
-            print(f"transposing song by {opts.transpose} semitones")
+            logger.info(f"transposing song by {opts.transpose} semitones")
         song.transpose(opts.transpose)
 
     if opts.output.is_file() and not opts.force:
-        print(f"output file {opts.output} already exists, backing it up")
+        logger.warning(f"output file {opts.output} already exists, backing it up")
         shutil.copyfile(
             opts.output,
             opts.output.with_suffix(
@@ -199,11 +205,14 @@ def main():
     }
 
     if opts.verbose:
-        print(f"Rendering {opts.filename} as {opts.output}")
+        logger.info(f"Rendering {opts.filename} as {opts.output}")
 
     if opts.html:
-        with opts.output.open(mode="w") as dest:
-            dest.write(song.html(standalone=True, chords=opts.chords, notes=opts.notes))
+        # with opts.output.open(mode="w") as dest:
+        #     dest.write(song.html(standalone=True, chords=opts.chords, notes=opts.notes))
+        print(
+            song.html(stylesheet=opts.style, profile=opts.profile, verbose=opts.verbose)
+        )
         with open(opts.output, "w") as dest:
             dest.write(
                 song.html(
