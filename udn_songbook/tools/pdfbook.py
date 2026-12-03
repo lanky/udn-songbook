@@ -39,13 +39,16 @@ def parse_cmdline(argv: list[str] = sys.argv[1:]) -> argparse.Namespace:
         "for UDN-formatted content",
     )
 
-    parser.add_argument(
+    stylegrp = parser.add_argument_group("Styles and Profiles")
+
+    stylegrp.add_argument(
         "-p",
         "--profile",
         help="Book profile to generate, these are defined in `defaults.toml` "
-        "in the udn-songbook installation dir, or in your songbook source dirs.",
+        "in the udn-songbook installation dir, or in a separate configuration file",
     )
-    parser.add_argument(
+    stylegrp.add_argument(
+        "-F",
         "--family-friendly",
         action="store_true",
         help="Cleanup sweary words in songs",
@@ -60,14 +63,16 @@ def parse_cmdline(argv: list[str] = sys.argv[1:]) -> argparse.Namespace:
         "Any parent directories will be created, if possible",
     )
 
-    parser.add_argument(
+    stylegrp.add_argument(
         "-t",
         "--title",
         default="Songbook",
         help="title for songbook, will be on index page.",
     )
 
-    parser.add_argument(
+    layoutgrp = parser.add_argument_group("Layout options")
+
+    layoutgrp.add_argument(
         "-b",
         "--batch",
         type=int,
@@ -75,14 +80,18 @@ def parse_cmdline(argv: list[str] = sys.argv[1:]) -> argparse.Namespace:
         help="Number of index entries per index page.",
     )
 
-    parser.add_argument(
+    layoutgrp.add_argument(
+        "-I",
         "--index-only",
         action="store_true",
         help="Only generate index pages (for testing)",
     )
 
-    parser.add_argument(
-        "--templates", type=Path, help="Directory containing custom jinja2 templates."
+    layoutgrp.add_argument(
+        "-T",
+        "--templates",
+        type=Path,
+        help="Override standard templates with files from this directory",
     )
 
     args = parser.parse_args(argv)
