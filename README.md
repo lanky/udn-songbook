@@ -5,8 +5,7 @@
 
 ## What'cha talkin' about, Willis?
 
-`udn-songbook` is a class-based abstraction of a songbook, using the [ukedown](https://pypi.org/project/ukedown/) rendering engine.
-Long-term it is intended to replace most of the code from the [`ukebook-md`](https://github.com/lanky/ukebook-md) tools.
+`udn-songbook` is toolset used to generate HTML and PDF songbooks using the [ukedown](https://pypi.org/project/ukedown/) rendering engine.
 
 It supports a number of different profiles (combinations of on/off flags really) and can produce
 indexed PDF songbooks from a colleciton of files in ukedown format.
@@ -17,6 +16,8 @@ Python packages
 * ukedown (markdown extensions)
 * weasyprint (PDF generation)
 * pychord (chord management)
+
+Some of these have additional system requirements - weasyprint requires `cairo` and other system packages.
 
 ## development requirements - for future project enhancements
 * python-fretboard (chord generation)
@@ -100,7 +101,9 @@ singer_notes = true
 credits = true
 # show capo position to play in original key
 capo = false
-# which stylesheet applies
+# show bar separators
+bar_markers = true
+# which  stylesheet applies
 stylesheet = "portrait"
 ```
 
@@ -129,6 +132,52 @@ addb6 = [0, 4, 7, 8]
 7sus2 = [0, 2, 7, 10]
 "add#11" = [0, 4, 7, 18]
 ```
+
+# Family-friendliness
+
+Because some songs have "adult" lyrics, not entirely suitable for family occasions, `udn-songbook`
+supports replacing them with more socailly acceptable words etc, without having to maintain multiple
+copies of a songsheet.
+
+## Default overrides for naughty words
+
+These are configured in  the  `[swearing]` section in `defaults.toml`. It looks a bit like this:
+(read  the actual ile if you want authenticity)
+
+```toml
+[swearing]
+f**k = "forget"
+```
+
+Because not all swearwords are created equal (and bcause generic replacements may not scan in
+song lyrics), these defaults are overridden by songsheet metadata. A body of commented (well,
+technically semicolon-marked) YAML, which looks  something like this:
+
+```
+; # metadata
+; swearing:
+;   F**k: Forget
+;   sh*t: stick
+;   
+```
+
+Anything in a songsheet overrides the defaults (where the keys match)
+
+## Other metadata keys
+
+The song metadata is parsed when a sheet is loaded and (at the time of writing), the following
+entries have an effect:
+
+font_size (font size in a rendered PDF)
+credits (writers etc)
+title
+artist
+capo (capo position for original key)
+transposed (whether the son has been transposed and by how much)
+
+Other metadata keys from ultimate-guitar are also often present
+
+
 
 
 ## what you need to use this:
