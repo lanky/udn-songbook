@@ -47,6 +47,18 @@ p {
     width: 100%;
 }
 
+.branding {
+    bottom: 0;
+    position: absolute;
+    right: 0;
+}
+
+.branding img {
+    float: right;
+    height: 3cm;
+    margin-bottom: 5px;
+    margin-right: 5px;
+}
 
 /* content div, max 2 cols in portrait mode */
 .content {
@@ -58,6 +70,7 @@ p {
     padding-left: 5px;
     padding-right: 5px;
     width: 100%;
+    white-space-collapse: collapse;
 }
 
 .chords {
@@ -121,7 +134,8 @@ p {
     column-rule: 1px solid black;
     margin: auto;
     max-height: 730px;
-    padding: 5px;
+    padding: 0;
+    font-size: 11pt;
 
     /* overflow: auto; */
     width: 100%;
