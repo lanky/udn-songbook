@@ -5,7 +5,7 @@
 
 ## What'cha talkin' about, Willis?
 
-`udn-songbook` is toolset used to generate HTML and PDF songbooks using the [ukedown](https://pypi.org/project/ukedown/) rendering engine.
+`udn-songbook` is a toolset used to generate HTML and PDF songbooks using the [ukedown](https://pypi.org/project/ukedown/) rendering engine.
 
 It supports a number of different profiles (combinations of on/off flags really) and can produce
 indexed PDF songbooks from a colleciton of files in ukedown format.
@@ -17,7 +17,7 @@ Python packages
 * weasyprint (PDF generation)
 * pychord (chord management)
 
-Some of these have additional system requirements - weasyprint requires `cairo` and other system packages.
+Some of these have additional system requirements - weasyprint requires `cairo`, `pango` and other system packages.
 
 ## development requirements - for future project enhancements
 * python-fretboard (chord generation)
@@ -30,9 +30,10 @@ How to use the current functionality
 
 ```python
 from udn_songbook import Song
-s = song('/path/to/filename')
+s = Song('/path/to/filename')
 
 # list the unique chords in the song
+# (chords is a property)
 s.chords
 
 # save it to disk
@@ -50,7 +51,11 @@ s.pdf()
 
 ```python
 from udn_songbook import SongBook
-mybook = SongBook(inputs=['directory1', 'directory2', 'someotherfile.udn'])
+mybook = SongBook(
+    inputs=['directory1', 'directory2', 'someotherfile.udn'],
+    profile="singer",
+    family_friendly=False,
+    )
 ```
 
 Songbooks have an index auto-generated, and do not support mutiple songs with the same ID (which is
