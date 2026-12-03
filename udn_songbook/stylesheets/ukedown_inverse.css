@@ -7,6 +7,7 @@
 }
 
 .chord {
+  font-style: normal;
   font-weight: bold;
 }
 
@@ -18,20 +19,21 @@
   content: ")";
 }
 
-.section-header {
+.section_header {
   font-size: 1em;
+  font-style: normal;
   font-weight: bold;
-  margin-bottom: 0.2em;
+  margin-bottom: 0.5em;
   margin-top: 0.5em;
-  padding-bottom: 0.2em;
+  padding-bottom: 0.5em;
 }
 
-.section-header::before {
-  content: "[";
+.section_header::before {
+  content: '[';
 }
 
-.section-header::after {
-  content: "]";
+.section_header::after {
+  content: ']';
 }
 
 .vox {
@@ -60,9 +62,28 @@
   content: "]";
 }
 
+.singer {
+  font-style: normal;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+
+.singer::after {
+  content: ":";
+}
+
 .repeats {
   font-style: normal;
   font-weight: bold;
+}
+
+.bar {
+  font-weight: bold;
+}
+
+.bar::before {
+  content: " ";
 }
 
 p {
@@ -82,18 +103,19 @@ p {
   width: auto;
 }
 
-.box > p {
+.box>p {
   margin-bottom: 0;
   margin-left: 5px;
   margin-top: 0;
 }
 
-.box > p:last-child {
+.box>p:last-child {
   margin-bottom: 0;
   padding-bottom: 0;
 }
 
-.box > .section-header {
+.box>h2,
+.section_header {
   margin-bottom: 0;
   margin-top: 0;
   padding-bottom: 0;
