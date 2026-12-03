@@ -16,6 +16,7 @@
   .notes { display:{% if notes %} inline;{% else %} none;{% endif %}}
   .chords, .overflow { display:{% if diagrams %} flex;{% else %} none;{% endif %}}
   .singer { display:{%if singer_notes%} inline;{% else %}none;{% endif %}}
+  .bar { display:{%- if bar_markers %} inline;{% else %} none; {% endif %}}
   {% if song.meta.font_size %}
   .content { font-size: {{ song.meta.font_size }}; }
   {% endif %}
