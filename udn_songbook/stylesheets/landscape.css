@@ -6,18 +6,6 @@
     margin: 0.5cm;
     size: a4 landscape;
 
-    @bottom-right-corner {
-        content: counter(page) "/" counter(pages);
-        font-size: 0.8em;
-        font-style: bold;
-        padding-right: 10px;
-    }
-
-    @top-center {
-        content: "Karauke Songbook"
-    }
-}
-
 /*
 @page :left {
     @bottom-left-corner {
@@ -34,6 +22,8 @@
 html {
     font-family: verdana, "dejavu sans", sans-serif;
     font-size: 14pt;
+    height: 100%;
+    width: 100%;
 }
 
 h1::before {
