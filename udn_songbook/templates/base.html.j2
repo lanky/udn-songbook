@@ -23,7 +23,9 @@
   </style>
   {% endblock %}
   {% block js %}{% endblock %}
+  {% if songbook.title %}
   <title>{% block title %}{{ songbook.title|default('Songbook') }}{% endblock %}</title>
+  {% endif %}
   {% endblock %}
 </head>
   <div class="branding">{% block branding %}{% endblock %}</div>
